@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CryptoPredict — Prix et prédictions</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="dashboard">
+
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">₿</span>
+
+                <div>
+                    <h1>CryptoPredict</h1>
+                    <p>Prix des marchés en temps réel</p>
+                </div>
+            </div>
+
+            <span class="status">
+                <span class="status-dot"></span>
+                Marché connecté
+            </span>
+        </header>
+
+
+        <section class="market-selection">
+
+            <div class="field">
+                <label for="market-type">
+                    Type de marché
+                </label>
+
+                <select id="market-type">
+                    <option value="crypto">Cryptomonnaies</option>
+                    <option value="stock">Actions</option>
+                    <option value="forex">Forex</option>
+                    <option value="index">Indices</option>
+                    <option value="commodity">Matières premières</option>
+                </select>
+            </div>
+
+
+            <div class="field">
+                <label for="asset">
+                    Actif
+                </label>
+
+                <select id="asset">
+                    <option value="BTCEUR">Bitcoin — BTC/EUR</option>
+                    <option value="ETHEUR">Ethereum — ETH/EUR</option>
+                    <option value="SOLEUR">Solana — SOL/EUR</option>
+                    <option value="ADAEUR">Cardano — ADA/EUR</option>
+                </select>
+            </div>
+
+        </section>
+
+
+        <section class="price-card">
+
+            <div class="asset-info">
+                <div class="asset-logo">
+                    ₿
+                </div>
+
+                <div>
+                    <h2 id="asset-name">Bitcoin</h2>
+                    <p id="asset-symbol">BTC / EUR</p>
+                </div>
+            </div>
+
+
+            <div class="price-zone">
+
+                <p class="price-label">
+                    Prix actuel
+                </p>
+
+                <p id="affiche" class="price">
+                    Chargement...
+                </p>
+
+                <p class="price-change positive">
+                    ▲ Marché en direct
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <section class="prediction-card">
+
+            <div class="section-title">
+                <div>
+                    <p class="eyebrow">Intelligence artificielle</p>
+                    <h2>Prédiction du marché</h2>
+                </div>
+
+                <span class="ai-badge">
+                    IA expérimentale
+                </span>
+            </div>
+
+
+            <div class="prediction-options">
+
+                <button
+                    type="button"
+                    class="prediction-button active"
+                    data-duration="1h"
+                >
+                    <span>1 heure</span>
+                    <small>Court terme</small>
+                </button>
+
+                <button
+                    type="button"
+                    class="prediction-button"
+                    data-duration="24h"
+                >
+                    <span>24 heures</span>
+                    <small>Journalier</small>
+                </button>
+
+                <button
+                    type="button"
+                    class="prediction-button"
+                    data-duration="7d"
+                >
+                    <span>7 jours</span>
+                    <small>Hebdomadaire</small>
+                </button>
+
+            </div>
+
+
+            <button type="button" id="predict-button" class="main-button">
+                <span>✦</span>
+                Lancer la prédiction
+            </button>
+
+
+            <div id="prediction-result" class="prediction-result">
+
+                <p class="prediction-result-label" id="prediction-result">
+                    Résultat de la prédiction
+                </p>
+
+                <p class="prediction-placeholder">
+                    Sélectionne une période puis lance la prédiction.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <footer class="footer">
+            <p>
+                Les prédictions sont uniquement pédagogiques et ne constituent
+                pas un conseil financier.
+            </p>
+        </footer>
+
+    </main>
+
+    <script src="exo.js"></script>
+
+</body>
+</html>>

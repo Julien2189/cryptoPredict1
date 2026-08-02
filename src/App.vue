@@ -1,6 +1,9 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue' 
-let intervalPrix 
+import PredictionCard from './components/PredictionCard.vue' 
+
+
+let intervalPrix ;
 
 const cryptoSelect = ref('BTCEUR') ;
 
@@ -32,6 +35,8 @@ async function  prixBtc(cryptoSelect) {
 
     const data = await response.json();
     //console.log(Number(data.lastPrice)) ;
+    const recurerationdonnées = data;
+    //console.log(recurerationdonnées) ;
     const prixRecupere = Number(data.lastPrice) ;
     //console.log(prixRecupere) ;
     return prixRecupere ;
@@ -42,10 +47,18 @@ async function  prixBtc(cryptoSelect) {
   }
 }
 async function changerPrix() {
- const prix = await prixBtc(cryptoSelect) ;
-   if(prix !== null) {
-       prixCrypto.value = prix ;
-   }
+  const prix = await prixBtc(cryptoSelect)
+
+  if (prix !== null) {
+    prixCrypto.value = prix.toLocaleString('fr-FR', {
+      style: 'currency',
+      currency: 'EUR',
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    })
+  } else {
+    prixCrypto.value = 'Prix indisponible'
+  }
 }
 onMounted(()=>{
   changerPrix() ;
@@ -75,29 +88,30 @@ onUnmounted(()=> {
                 </label>
 
                <select
-    id="asset"
-    v-model="cryptoSelect"
-    @change="afficherCryptoSelectionnee"
+                id="asset"
+                v-model="cryptoSelect"
+                @change="afficherCryptoSelectionnee"
 >
-    <option value="BTCEUR">
-        Bitcoin — BTC/EUR
-    </option>
+                <option value="BTCEUR">
+                Bitcoin — BTC/EUR
+              </option>
 
-    <option value="ETHEUR">
-        Ethereum — ETH/EUR
-    </option>
+              <option value="ETHEUR">
+                Ethereum — ETH/EUR
+              </option>
 
-    <option value="SOLEUR">
-        Solana — SOL/EUR
-    </option>
-</select>
-                <p>Prix {{ cryptoSelect }}</p>
-                <p> {{ prixCrypto }}</p>
-            </div>
-  
+              <option value="SOLEUR">
+                Solana — SOL/EUR
+              </option>
+              </select>
+              <p>Prix {{ cryptoSelect }}</p>
+              <p> {{ prixCrypto }}</p>
+      </div>
+      <PredictionCard></PredictionCard>
+
   </main>
+
   </div>
-  
 </template>
  <style>
 </style>

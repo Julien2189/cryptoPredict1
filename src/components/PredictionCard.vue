@@ -301,6 +301,11 @@ function prediction(){
                     Perte : {{ perte.toFixed(6) }}
                 </p>
 
+                <p class="prediction-placeholder">
+                     {{ donnees }}
+                </p>
+
+
             </div>
 
         </section>
